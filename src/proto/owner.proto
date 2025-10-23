@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package space;
+
+message Owner {
+  User user = 1;
+  OwnershipType ownershipType = 2;
+  VerificationStatus verificationStatus = 3;
+}
+
+message User {
+  string Id = 1;
+  string name = 2;
+  string description = 3;
+  ContactInfo contactInfo = 4;
+  bool isVerified = 5;
+  int64 createdAt = 6;
+  int64 updatedAt = 7;
+  UserType userType = 8;
+}
+
+message OwnerAddress {
+  string houseId = 1;
+  string houseAddress  = 2;
+  string street = 3;
+  string city = 4;
+  string state = 5;
+  string zipCode = 6;
+  string country = 7;
+}
+
+message ContactInfo {
+  string email = 1;
+  string phone = 2;
+  string alternatePhone = 3;
+  OwnerAddress ownerAddress = 4;
+
+}
+
+enum OwnershipType {
+  OWNERSHIP_TYPE_UNSPECIFIED = 0;
+  INDIVIDUAL_OWNER = 1;
+  BUILDER = 2;
+  AGENT = 3;
+  PROPERTY_MANAGER = 4;
+}
+
+enum VerificationStatus {
+  VERIFICATION_UNSPECIFIED = 0;
+  VERIFIED = 1;
+  PENDING = 2;
+  REJECTED = 3;
+}
+
+enum UserType {
+  GUEST = 0;
+  BUYER = 1;
+  TENANT = 2;
+  OWNER = 3;
+}
